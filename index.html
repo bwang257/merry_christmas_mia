@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1626">
-<title>For Mia</title>
-<meta property="og:title" content="For Mia">
-<meta property="og:description" content="Merry Christmas ✨">
+<title>Merry Christmas Mia</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- link preview (iMessage etc.): the image URL must be absolute -->
+<meta property="og:title" content="Merry Christmas Mia">
+<meta property="og:description" content="🎄">
+<meta property="og:url" content="https://bwang257.github.io/merry_christmas_mia/">
+<meta property="og:image" content="https://bwang257.github.io/merry_christmas_mia/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
@@ -23,7 +31,7 @@ const CARD = {
   // 2–3 short paragraphs. The text shrinks to fit, so it always stays on one screen.
   message: [
     "",
-    "I had a wonderful B-term :) Whether joking about Alden or helping you before the exam, you honestly made real analysis really fun.",
+    "I'm happy you had a great B-term! I had a wonderful B-term too. Whether joking about Alden or helping you before the exam, you honestly made real analysis really fun.",
     "I appreciate your energy, what you have to say (occassionally), and how considerate you are. It might be a pretty lofty goal, but I've decided that I'll try to be more considerate of you.",
     "Have a amazing Christmas and a wonderful new year!",
   ],
@@ -39,7 +47,6 @@ const CARD = {
 </script>
 
 <style>
-  :root { --lx: 0; --ly: 0; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body {
@@ -66,7 +73,7 @@ const CARD = {
     box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3);
   }
   .noise::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
   }
 
@@ -82,26 +89,23 @@ const CARD = {
     position: absolute; inset: 3.4cqw; border: 1px solid rgba(217,182,92,.55); border-radius: 3px; pointer-events: none;
     box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(217,182,92,.25);
   }
-  .cover::after { /* glossy light that follows the tilt */
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(60% 45% at calc(50% + var(--lx) * 45%) calc(40% + var(--ly) * 40%), rgba(255,240,200,.13), transparent 70%);
-  }
   #tree { width: 76cqw; margin-top: 7cqw; overflow: visible; }
   #garland { fill: none; stroke: url(#foilG); stroke-width: 1.5; stroke-linecap: round; transition: stroke-dashoffset 1.5s ease-in-out .3s; }
   #trunk { fill: none; stroke: url(#foilG); stroke-width: 1.5; opacity: 0; transition: opacity .6s 1.6s; }
   .drawn #trunk { opacity: 1; }
   .bulb { fill: rgba(217,182,92,.35); transition: fill .5s, r .5s; }
-  .bulb.on { r: 2.7; animation: twinkle 2.2s ease-in-out infinite alternate; }
+  .bulb.on { r: 2.7; stroke-width: 3.5; stroke-opacity: .3; animation: twinkle 2.2s ease-in-out infinite alternate; }
   @keyframes twinkle { to { opacity: .45; } }
   #star { fill: url(#foilG); transition: fill .6s; transform-origin: 100px 22px; }
-  .lit #star { fill: #fff3c4; animation: starspin 6s ease-in-out infinite alternate; }
+  .lit #star { fill: #fff3c4; stroke: #fff3c4; stroke-width: 3; stroke-opacity: .35; stroke-linejoin: round; animation: starspin 6s ease-in-out infinite alternate; }
   @keyframes starspin { from { transform: rotate(-6deg) scale(1.05); } to { transform: rotate(6deg) scale(1.15); } }
   .foil {
     background: linear-gradient(100deg, #8a6a23 0%, #c9a24a 22%, #fff2c2 38%, #d8b35a 50%, #8a6a23 66%, #e7c873 82%, #9c7a2e 100%);
     background-size: 260% 100%;
-    background-position: calc(50% + var(--lx) * 70%) 0;
+    animation: shimmer 7s ease-in-out infinite alternate;
     -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   }
+  @keyframes shimmer { from { background-position: 15% 0; } to { background-position: 85% 0; } }
   #title { font: italic 400 10.6cqw/1.15 "Fraunces", serif; white-space: nowrap; margin-top: 3cqw; text-align: center; }
   #to { font-size: 3.4cqw; letter-spacing: .4em; text-transform: uppercase; margin-top: 2.4cqw; padding-left: .4em; }
 
@@ -120,6 +124,8 @@ const CARD = {
   .played .ink { animation: ink 1.3s ease-out forwards; animation-delay: var(--d); }
   @keyframes ink { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
   .wash { opacity: 0; fill-opacity: .82; }
+  .washimg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .played .washimg { animation: wash 1.6s ease forwards; animation-delay: var(--d); }
   .played .wash { animation: wash 1.4s ease forwards; animation-delay: var(--d); }
   @keyframes wash { to { opacity: 1; } }
   .bloom { transform: scale(.3) rotate(-25deg); }
@@ -194,8 +200,8 @@ const CARD = {
         </defs>
         <path id="garland"/>
         <path id="trunk" d="M100 192 v12 M90 204 h20"/>
-        <g id="bulbs" filter="url(#glow)"></g>
-        <polygon id="star" filter="url(#glow)"/>
+        <g id="bulbs"></g>
+        <polygon id="star"/>
       </svg>
       <div id="title" class="foil"></div>
       <div id="to" class="foil"></div>
@@ -248,7 +254,7 @@ $("#star").setAttribute("points", Array.from({ length: 10 }, (_, i) => {
 function drawTree(wait) {
   stage = 0;
   $("#cover").classList.remove("lit", "drawn");
-  document.querySelectorAll(".bulb").forEach(b => { b.classList.remove("on"); b.style.fill = ""; });
+  document.querySelectorAll(".bulb").forEach(b => { b.classList.remove("on"); b.style.fill = b.style.stroke = ""; });
   garland.style.transition = "none";
   garland.style.strokeDashoffset = len;
   garland.getBoundingClientRect();   // apply the reset before re-enabling the transition
@@ -344,8 +350,13 @@ const pine = Array.from({ length: 30 }, (_, i) => sprig(i * 12 + J(4), R + (i % 
 const hollies = FLOWERS.flatMap(f => [holly(f - 17, R + J(5), -50 + J(15)), holly(f + 17, R + J(5), 50 + J(15))])
   .concat([215, 300, 35].map(dg => holly(dg, R + J(6), J(60))));
 const flowers = FLOWERS.map(dg => poinsettia(dg, R + J(4)));
+// The watercolor filters are far too slow to run live on a phone, so the washes are pre-rendered
+// into wash-back.png / wash-front.png. Open the page with #bake to see the live-filter version
+// (that's what the images are rendered from).
+const BAKE = location.hash === "#bake";
 const layer = g => ({ svg: g });
-const LAYERS = [
+const img = (src, d) => ({ img: `<img class="washimg" src="${src}" style="--d:${d}s" alt="">` });
+const LAYERS = BAKE ? [
   layer(`<g filter="url(#wc)">${pine.map(p => p[0]).join("")}</g><g filter="url(#rough)">${pine.map(p => p[1]).join("")}</g>`, 2),
   layer(`<g filter="url(#wc)">${hollies.map(p => p[0]).join("")}</g><g filter="url(#rough)">${hollies.map(p => p[1]).join("")}</g>`, 4),
   layer(`<g class="rug" id="rug">
@@ -355,11 +366,21 @@ const LAYERS = [
   layer(`<g filter="url(#wc)">${flowers.map(p => p[0]).join("")}</g><g filter="url(#rough)">${flowers.map(p => p[1]).join("")}</g>${flowers.map(p => p[2]).join("")}`, 8),
   layer(`<g filter="url(#rough)">${[-62, 30, 122, 212, 258].map(dg => berries(dg, R + J(8))).join("")}` +
         `${Array.from({ length: 10 }, (_, i) => sparkle(i * 36 + J(8), R + 30 + J(5))).join("")}</g>`, 11),
+] : [
+  img("wash-back.png", 1.5),
+  layer(pine.map(p => p[1]).join("") + hollies.map(p => p[1]).join("")),
+  layer(`<g class="rug" id="rug">
+           <circle cx="${CX}" cy="${CY}" r="51" fill="#f3ead8" style="filter:drop-shadow(0 2px 3px rgba(60,30,10,.3))"/>
+           <image href="rug.png" x="${CX - 49}" y="${CY - 49}" width="98" height="98"/>
+         </g>`),
+  img("wash-front.png", 2.1),
+  layer(flowers.map(p => p[1] + p[2]).join("") + [-62, 30, 122, 212, 258].map(dg => berries(dg, R + J(8))).join("") +
+        Array.from({ length: 10 }, (_, i) => sparkle(i * 36 + J(8), R + 30 + J(5))).join("")),
 ];
 LAYERS.forEach(L => {
   const div = document.createElement("div");
   div.className = "layer";
-  div.innerHTML = `<svg viewBox="38 2 224 226">${L.svg}</svg>`;
+  div.innerHTML = L.img || `<svg viewBox="38 2 224 226">${L.svg}</svg>`;
   $("#scene").append(div);
 });
 $("#rug").addEventListener("click", e => {
@@ -385,7 +406,7 @@ function light() {
   $("#cover").classList.add("lit");
   [...document.querySelectorAll(".bulb")].forEach((b, i) => setTimeout(() => {
     b.classList.add("on");
-    b.style.fill = ["#fff1c1", "#ffd36b", "#ff8a73", "#fff1c1", "#ffe08a"][i % 5];
+    b.style.fill = b.style.stroke = ["#fff1c1", "#ffd36b", "#ff8a73", "#fff1c1", "#ffe08a"][i % 5];
     b.style.animationDelay = -Math.random() * 2 + "s";
   }, 150 + i * 30));
   const r = $("#star").getBoundingClientRect();
@@ -412,8 +433,6 @@ card.addEventListener("click", e => {
   }
 });
 
-/* ---------- light: a slow automatic drift across the gold foil ---------- */
-let lx = 0, ly = 0;
 
 /* ---------- snow that settles on the card's top edge and on the lettering ---------- */
 const cv = $("#snow"), g = cv.getContext("2d"), BIN = 2;
@@ -478,7 +497,7 @@ function newFlake(anywhere) {
   };
 }
 function resize() {
-  const dpr = devicePixelRatio || 1;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
   fit();
@@ -497,10 +516,6 @@ addEventListener("pointerdown", e => {
 
 function tick(t) {
   // light / parallax
-  lx = Math.sin(t / 2600) * .7; ly = Math.cos(t / 3400) * .4;
-  document.documentElement.style.setProperty("--lx", lx.toFixed(3));
-  document.documentElement.style.setProperty("--ly", ly.toFixed(3));
-  $("#foilG").setAttribute("gradientTransform", `translate(${lx * 90} ${ly * 50})`);
 
   g.clearRect(0, 0, W, H);
   // falling snow
