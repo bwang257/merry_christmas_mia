@@ -151,7 +151,7 @@ const CARD = {
     margin-top: 22px; height: 26px; font: 500 22px "Caveat", cursive; color: #c9d4e3;
     transition: opacity .4s; opacity: 0;
   }
-  .hint { position: fixed; bottom: calc(6px + env(safe-area-inset-bottom)); margin: 0; }
+  .hint { cursor: pointer; padding: 6px 24px; height: auto; position: fixed; bottom: calc(0px + env(safe-area-inset-bottom)); margin: 0; }
   .still .bulb.on, .still #star, .still .foil { animation: none !important; }
   .notexture .noise::before { display: none; }
   #fps { position: fixed; top: calc(4px + env(safe-area-inset-top)); left: 6px; z-index: 20; font: 12px monospace; color: #9fb; }
@@ -423,6 +423,11 @@ function light() {
 // Tapping the card flips it: front -> inside -> front. Taps on the rug or a special flake don't count.
 card.addEventListener("click", e => {
   if (performance.now() - swallowClick < 400 || e.target.closest("#rug")) return;
+  toggle();
+});
+// The "tap to open" / "tap to close" hint does the same thing.
+$("#hint").addEventListener("click", () => { if ($("#hint").textContent) toggle(); });
+function toggle() {
   if (stage === 2) {
     stage = 1;
     hint("");
@@ -437,7 +442,7 @@ card.addEventListener("click", e => {
     card.classList.add("open", "played");   // "played" keeps the wreath drawn if she closes the card again
     setTimeout(() => { if (stage === 2) { buildLedges(); hint("tap to close"); } }, 3600);
   }
-});
+}
 
 
 /* ---------- snow that settles on the card's top edge and on the lettering ---------- */
