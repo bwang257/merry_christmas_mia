@@ -74,7 +74,7 @@ const CARD = {
   }
   .noise::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    background: url("noise.png");
   }
 
   /* ---------- Cover ---------- */
@@ -94,10 +94,10 @@ const CARD = {
   #trunk { fill: none; stroke: url(#foilG); stroke-width: 1.5; opacity: 0; transition: opacity .6s 1.6s; }
   .drawn #trunk { opacity: 1; }
   .bulb { fill: rgba(217,182,92,.35); transition: fill .5s, r .5s; }
-  .bulb.on { r: 2.7; stroke-width: 3.5; stroke-opacity: .3; animation: twinkle 2.2s ease-in-out infinite alternate; }
+  .bulb.on { r: 2.7; stroke-width: 3; stroke-opacity: .18; animation: twinkle 2.2s ease-in-out infinite alternate; }
   @keyframes twinkle { to { opacity: .45; } }
   #star { fill: url(#foilG); transition: fill .6s; transform-origin: 100px 22px; }
-  .lit #star { fill: #fff3c4; stroke: #fff3c4; stroke-width: 3; stroke-opacity: .35; stroke-linejoin: round; animation: starspin 6s ease-in-out infinite alternate; }
+  .lit #star { fill: #fff3c4; stroke: #fff3c4; stroke-width: 2.5; stroke-opacity: .2; stroke-linejoin: round; animation: starspin 6s ease-in-out infinite alternate; }
   @keyframes starspin { from { transform: rotate(-6deg) scale(1.05); } to { transform: rotate(6deg) scale(1.15); } }
   .foil {
     background: linear-gradient(100deg, #8a6a23 0%, #c9a24a 22%, #fff2c2 38%, #d8b35a 50%, #8a6a23 66%, #e7c873 82%, #9c7a2e 100%);
@@ -152,6 +152,9 @@ const CARD = {
     transition: opacity .4s; opacity: 0;
   }
   .hint { position: fixed; bottom: calc(6px + env(safe-area-inset-bottom)); margin: 0; }
+  .still .bulb.on, .still #star, .still .foil { animation: none !important; }
+  .notexture .noise::before { display: none; }
+  #fps { position: fixed; top: calc(4px + env(safe-area-inset-top)); left: 6px; z-index: 20; font: 12px monospace; color: #9fb; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; }
   }
@@ -213,6 +216,9 @@ const CARD = {
 <script>
 const $ = s => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
+const Q = new URLSearchParams(location.search);
+if (Q.has("still")) document.documentElement.classList.add("still");
+if (Q.has("notexture")) document.documentElement.classList.add("notexture");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const card = $("#card");
 
@@ -487,7 +493,7 @@ function newFlake(anywhere) {
   // Keep the specials rare: at most 2 emojis and 1 rug on screen at once.
   const nE = flakes.filter(f => f.e).length, hasRug = flakes.some(f => f.rug);
   const rug = !anywhere && !hasRug && Math.random() < CARD.rugChance;
-  const e = !anywhere && !rug && nE < 2 && Math.random() < CARD.emojiChance;
+  const e = Q.has("nosnow") ? !rug : !anywhere && !rug && nE < 2 && Math.random() < CARD.emojiChance;
   return {
     rug,
     x: Math.random() * W, y: anywhere ? Math.random() * H : -20, p: Math.random() * 6,
@@ -514,6 +520,15 @@ addEventListener("pointerdown", e => {
   else Object.assign(f, newFlake());
 }, true);
 
+const sprites = {};
+function sprite(ch) {
+  if (!sprites[ch]) {
+    const c = Object.assign(document.createElement("canvas"), { width: 64, height: 64 }), x = c.getContext("2d");
+    x.font = "52px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch, 32, 36);
+    sprites[ch] = c;
+  }
+  return sprites[ch];
+}
 function tick(t) {
   // light / parallax
 
@@ -527,8 +542,7 @@ function tick(t) {
     if (f.rug) {
       g.save(); g.translate(f.x, f.y); g.rotate(f.rot); g.drawImage(rugImg, -f.size / 2, -f.size / 2, f.size, f.size); g.restore();
     } else if (f.e) {
-      g.save(); g.translate(f.x, f.y); g.rotate(f.rot); g.font = `${f.size}px serif`; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText(f.e, 0, 0); g.restore();
+      g.save(); g.translate(f.x, f.y); g.rotate(f.rot); g.drawImage(sprite(f.e), -f.size / 2, -f.size / 2, f.size, f.size); g.restore();
     } else {
       for (const L of ledges) {
         const c = ((f.x - L.x0) / BIN) | 0;
@@ -570,7 +584,12 @@ function tick(t) {
 document.fonts.ready.then(() => setTimeout(() => {
   resize();
   addEventListener("resize", resize);
-  for (let i = 0; i < (reduce ? 0 : 90); i++) flakes.push(newFlake(true));
+  for (let i = 0; i < (reduce ? 0 : Q.has("nosnow") ? 5 : 90); i++) flakes.push(newFlake(Q.has("nosnow") ? false : true));
+  if (Q.has("fps")) {   // frames per second, top-left
+    const el = document.body.appendChild(Object.assign(document.createElement("div"), { id: "fps" }));
+    let n = 0, t0 = performance.now();
+    (function f(t) { n++; if (t - t0 > 1000) { el.textContent = n + " fps"; n = 0; t0 = t; } requestAnimationFrame(f); })(t0);
+  }
   requestAnimationFrame(tick);
 }, 1250));
 </script>
